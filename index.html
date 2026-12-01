@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #16081d;
+      --bg2: #2d0d2b;
+      --bg3: #4a1236;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 192, 217, 0.25);
+      --pink: #ff5d8f;
+      --rose: #ff9ebb;
+      --gold: #ffd166;
+      --text: #fff7fa;
+      --muted: #f3d5e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      background-size: 260% 260%;
+      animation: bgShift 14s ease infinite;
+      overflow-x: hidden;
+      position: relative;
+      padding: 28px 16px 64px;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating hearts, flowers & stickers layer */
+    .float-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -60px;
+      opacity: 0;
+      user-select: none;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.92;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(var(--drift, 30px)) rotate(var(--spin, 25deg)) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero-card {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      animation: cardEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .sticker-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1.7rem;
+      margin-bottom: 14px;
+    }
+
+    .sticker-row span {
+      display: inline-block;
+      animation: bounceSticker 2.6s ease-in-out infinite;
+    }
+
+    .sticker-row span:nth-child(2) { animation-delay: 0.2s; }
+    .sticker-row span:nth-child(3) { animation-delay: 0.4s; }
+    .sticker-row span:nth-child(4) { animation-delay: 0.6s; }
+    .sticker-row span:nth-child(5) { animation-delay: 0.8s; }
+
+    @keyframes bounceSticker {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(6deg); }
+    }
+
+    .dev-badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 8vw, 4.4rem);
+      line-height: 1.15;
+      color: #ffbfd4;
+      text-shadow: 0 0 28px rgba(255, 93, 143, 0.45);
+      margin-bottom: 8px;
+      min-height: 1.2em;
+    }
+
+    .typing-line {
+      font-size: clamp(1.05rem, 3.2vw, 1.3rem);
+      font-weight: 600;
+      color: var(--rose);
+      min-height: 1.8em;
+      margin-bottom: 24px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--gold);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .love-letter {
+      text-align: left;
+      background: rgba(15, 5, 20, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .love-letter p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadePara 0.8s ease forwards;
+    }
+
+    .love-letter p:nth-child(1) { animation-delay: 0.25s; }
+    .love-letter p:nth-child(2) { animation-delay: 0.5s; }
+    .love-letter p:nth-child(3) { animation-delay: 0.75s; margin-bottom: 0; }
+
+    @keyframes fadePara {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .quotes-grid {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 26px;
+      text-align: left;
+    }
+
+    .quote-box {
+      background: linear-gradient(120deg, rgba(255, 93, 143, 0.16), rgba(255, 209, 102, 0.08));
+      border-left: 4px solid var(--pink);
+      border-radius: 14px;
+      padding: 16px 18px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .quote-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(255, 93, 143, 0.2);
+    }
+
+    .quote-box p {
+      font-style: italic;
+      color: #fff;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .btn-celebrate {
+      background: linear-gradient(135deg, #ff4d8d, #ff85a1);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 77, 141, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-celebrate:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 34px rgba(255, 77, 141, 0.6);
+    }
+
+    .surprise-box {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      animation: popIn 0.45s ease both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .surprise-box h3 {
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .surprise-box p {
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      font-size: 0.85rem;
+      color: rgba(255, 247, 250, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="float-layer" id="floatLayer"></div>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="sticker-row" aria-hidden="true">
+        <span>🌸</span>
+        <span>💖</span>
+        <span>🎂</span>
+        <span>🦋</span>
+        <span>✨</span>
+      </div>
+
+      <div class="dev-badge">&lt;BirthdayWish version="forever.0" status="100%_in_love" /&gt;</div>
+
+      <h1 class="script-title" id="mainHeading">Happy Birthday, My Love</h1>
+      <div class="typing-line"><span id="typedText"></span><span class="cursor"></span></div>
+
+      <div class="love-letter">
+        <p>
+          Happy Birthday to the woman who turned my ordinary days into poetry and my busy life into home. Every single day with you feels like the best update my heart has ever received—warm, calm, bright, and full of grace.
+        </p>
+        <p>
+          I may write code for a living, yet nothing I ever build comes close to the joy of loving you. Your smile still stops me in my tracks, your kindness makes me want to be a better man every day, and your presence is the greatest blessing I have.
+        </p>
+        <p>
+          On your special day, I pray Allah blesses your life with endless peace, radiant health, soft blooms of happiness, and every dream your heart quietly holds. May this new year of your life be as gentle and beautiful as your soul.
+        </p>
+      </div>
+
+      <div class="quotes-grid">
+        <div class="quote-box">
+          <p>“In a world full of temporary things, you are my favorite constant—my peace, my home, and my greatest blessing.” 🌹✨</p>
+        </div>
+        <div class="quote-box">
+          <p>“If my life were a system, you wouldn’t just be a feature—you’d be the entire reason it runs with joy.” 💕🌸</p>
+        </div>
+        <div class="quote-box">
+          <p>“Here’s to another year of laughing together, growing together, and falling in love with you all over again.” 🥂🎂</p>
+        </div>
+      </div>
+
+      <button class="btn-celebrate" id="celebrateBtn" type="button">
+        Tap for Confetti &amp; Secret Note 🎁💖
+      </button>
+
+      <div class="surprise-box" id="surpriseBox">
+        <h3>Forever Yours — No Bugs, Only Love ✨</h3>
+        <p>
+          No matter how busy life gets, you will always be my top priority. Thank you for being my partner, my comfort, and my favorite person in every room. Happy Birthday, jaan! 💐❤️
+        </p>
+      </div>
+
+      <div class="footer-note">
+        Crafted with love &amp; code • Always yours 🌸
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+  <script>
+    // 1. Typing animation for romantic subtitle
+    const phrases = [
+      "You are my favorite notification every single day 💕",
+      "Blooming brighter with every year that passes 🌸✨",
+      "My heart's favorite place is right next to you ❤️"
+    ];
+    const typedEl = document.getElementById("typedText");
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeLoop() {
+      const current = phrases[phraseIndex];
+      if (!deleting) {
+        typedEl.textContent = current.slice(0, ++charIndex);
+        if (charIndex === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+      } else {
+        typedEl.textContent = current.slice(0, --charIndex);
+        if (charIndex === 0) {
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 35 : 65);
+    }
+    typeLoop();
+
+    // 2. Continuous floating hearts, flowers, butterflies & stickers
+    const floatLayer = document.getElementById("floatLayer");
+    const items = ["💖", "🌸", "🌹", "✨", "🦋", "🌷", "💕", "🎂", "💐", "🎀"];
+
+    function spawnFloatingItem() {
+      const el = document.createElement("div");
+      el.className = "floating-item";
+      el.textContent = items[Math.floor(Math.random() * items.length)];
+      const left = Math.random() * 100;
+      const size = 18 + Math.random() * 20;
+      const duration = 6 + Math.random() * 6;
+      const drift = (Math.random() - 0.5) * 140 + "px";
+      const spin = (Math.random() - 0.5) * 70 + "deg";
+
+      el.style.left = left + "%";
+      el.style.fontSize = size + "px";
+      el.style.setProperty("--drift", drift);
+      el.style.setProperty("--spin", spin);
+      el.style.animationDuration = duration + "s";
+
+      floatLayer.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    for (let i = 0; i < 10; i++) {
+      setTimeout(spawnFloatingItem, i * 250);
+    }
+    setInterval(spawnFloatingItem, 550);
+
+    // 3. Confetti burst + reveal secret note
+    const btn = document.getElementById("celebrateBtn");
+    const surpriseBox = document.getElementById("surpriseBox");
+
+    function fireConfetti() {
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 110,
+          spread: 85,
+          origin: { y: 0.65 }
+        });
+      }
+    }
+
+    // Gentle welcome burst on load
+    setTimeout(fireConfetti, 600);
+
+    btn.addEventListener("click", () => {
+      surpriseBox.style.display = "block";
+      fireConfetti();
+    });
+  </script>
+</body>
+</html>
