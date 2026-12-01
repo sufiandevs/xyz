@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, My Love ❤️</title>
+  <title>Happy Birthday ❤️🎂</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg1: #16081d;
@@ -45,7 +45,7 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Floating hearts, flowers & stickers layer */
+    /* Floating balloons, party poppers, hearts & flowers layer */
     .float-layer {
       position: fixed;
       inset: 0;
@@ -56,11 +56,16 @@
 
     .floating-item {
       position: absolute;
-      bottom: -60px;
+      bottom: -80px;
       opacity: 0;
       user-select: none;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
       animation: floatUp linear forwards;
+    }
+
+    .balloon-item {
+      font-size: var(--bsize, 36px) !important;
+      animation: balloonRise linear forwards !important;
     }
 
     @keyframes floatUp {
@@ -69,13 +74,33 @@
         opacity: 0;
       }
       12% {
-        opacity: 0.92;
+        opacity: 0.95;
       }
       85% {
-        opacity: 0.85;
+        opacity: 0.88;
       }
       100% {
-        transform: translateY(-115vh) translateX(var(--drift, 30px)) rotate(var(--spin, 25deg)) scale(1.1);
+        transform: translateY(-118vh) translateX(var(--drift, 35px)) rotate(var(--spin, 25deg)) scale(1.12);
+        opacity: 0;
+      }
+    }
+
+    @keyframes balloonRise {
+      0% {
+        transform: translateY(0) translateX(0) rotate(-6deg) scale(0.9);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.96;
+      }
+      50% {
+        transform: translateY(-60vh) translateX(var(--drift, 30px)) rotate(7deg) scale(1);
+      }
+      88% {
+        opacity: 0.92;
+      }
+      100% {
+        transform: translateY(-122vh) translateX(calc(var(--drift, 30px) * -0.4)) rotate(-5deg) scale(1.05);
         opacity: 0;
       }
     }
@@ -113,8 +138,9 @@
     .sticker-row {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 12px;
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       margin-bottom: 14px;
     }
 
@@ -123,14 +149,15 @@
       animation: bounceSticker 2.6s ease-in-out infinite;
     }
 
-    .sticker-row span:nth-child(2) { animation-delay: 0.2s; }
-    .sticker-row span:nth-child(3) { animation-delay: 0.4s; }
-    .sticker-row span:nth-child(4) { animation-delay: 0.6s; }
-    .sticker-row span:nth-child(5) { animation-delay: 0.8s; }
+    .sticker-row span:nth-child(2) { animation-delay: 0.15s; }
+    .sticker-row span:nth-child(3) { animation-delay: 0.3s; }
+    .sticker-row span:nth-child(4) { animation-delay: 0.45s; }
+    .sticker-row span:nth-child(5) { animation-delay: 0.6s; }
+    .sticker-row span:nth-child(6) { animation-delay: 0.75s; }
 
     @keyframes bounceSticker {
       0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(6deg); }
+      50% { transform: translateY(-9px) rotate(7deg); }
     }
 
     .dev-badge {
@@ -253,14 +280,18 @@
       box-shadow: 0 14px 34px rgba(255, 77, 141, 0.6);
     }
 
+    /* Jameel Noori Nastaliq secret Urdu message box */
     .surprise-box {
       display: none;
-      margin-top: 22px;
-      padding: 20px;
-      border-radius: 18px;
-      background: rgba(255, 209, 102, 0.12);
-      border: 1px solid rgba(255, 209, 102, 0.35);
+      margin-top: 24px;
+      padding: 24px 22px;
+      border-radius: 20px;
+      background: rgba(255, 209, 102, 0.11);
+      border: 1px solid rgba(255, 209, 102, 0.38);
       animation: popIn 0.45s ease both;
+      direction: rtl;
+      text-align: right;
+      font-family: 'Jameel Noori Nastaliq', 'Noto Nastaliq Urdu', serif;
     }
 
     @keyframes popIn {
@@ -270,14 +301,23 @@
 
     .surprise-box h3 {
       color: var(--gold);
-      margin-bottom: 8px;
-      font-size: 1.15rem;
+      margin-bottom: 14px;
+      font-size: clamp(1.35rem, 3.8vw, 1.7rem);
+      line-height: 2.1;
+      font-weight: 700;
     }
 
     .surprise-box p {
       color: var(--text);
-      line-height: 1.7;
-      font-size: 0.98rem;
+      font-size: clamp(1.18rem, 3.4vw, 1.45rem);
+      line-height: 2.35;
+      margin-bottom: 14px;
+    }
+
+    .surprise-box p:last-child {
+      margin-bottom: 0;
+      color: #ffd6e5;
+      font-weight: 600;
     }
 
     .footer-note {
@@ -293,10 +333,11 @@
   <main class="container">
     <section class="hero-card">
       <div class="sticker-row" aria-hidden="true">
+        <span>🎈</span>
+        <span>🎉</span>
         <span>🌸</span>
         <span>💖</span>
         <span>🎂</span>
-        <span>🦋</span>
         <span>✨</span>
       </div>
 
@@ -330,14 +371,21 @@
       </div>
 
       <button class="btn-celebrate" id="celebrateBtn" type="button">
-        Tap for Confetti &amp; Secret Note 🎁💖
+        Tap for Confetti &amp; Urdu Secret Note 🎈💖
       </button>
 
       <div class="surprise-box" id="surpriseBox">
-        <h3>Forever Yours — No Bugs, Only Love ✨</h3>
+        <h3 id="urduGreetingHeading">سالگرہ مبارک ہو میری جان ❤️✨</h3>
         <p>
-          No matter how busy life gets, you will always be my top priority. Thank you for being my partner, my comfort, and my favorite person in every room. Happy Birthday, jaan! 💐❤️
+          میری پیاری شریکِ حیات، آج کا دن میرے لیے اس لیے بھی بہت خاص ہے کیونکہ اسی دن اللہ نے میری زندگی میں سب سے خوبصورت رحمت اور سب سے پیاری خوشی بھیجی۔ میں کوڈ لکھتا ہوں، نئی چیزیں بناتا ہوں، لیکن سچ یہ ہے کہ میری زندگی کا سب سے بہترین اور قیمتی حصہ صرف تم ہو۔
         </p>
+        <p>
+          تمہاری مسکراہٹ میرے تھکے ہوئے دنوں کو سکون دیتی ہے، تمہاری باتیں میرے دل کو سنبھالتی ہیں، اور تمہارا ساتھ مجھے ہر روز ایک بہتر انسان بننے کی ہمت دیتا ہے۔ چاہے دن کتنا ہی مصروف کیوں نہ ہو، میرا دل ہمیشہ تمہارے پاس ہی رہتا ہے اور تم میری زندگی کی سب سے پہلی ترجیح ہو۔
+        </p>
+        <p>
+          میری دل سے دعا ہے کہ اللہ تعالیٰ تمہاری زندگی کے ہر آنے والے لمحے کو خوشیوں، صحت، برکت اور بے پناہ سکون سے بھر دے۔ جو خواب تمہاری آنکھوں نے دیکھے ہیں، اللہ وہ سب پورے کرے اور تمہیں ہر قدم پر آسانیاں اور عزت عطا فرمائے۔
+        </p>
+        <p id="urduClosingLine">ہمیشہ تمہارا، تمہاری ہر خوشی اور ہر مسکراہٹ کا ساتھی 🌸💖🎂</p>
       </div>
 
       <div class="footer-note">
@@ -348,6 +396,16 @@
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
   <script>
+    // Put her name here (works in Urdu or English, e.g. "عائشہ" or "Ayesha")
+    const WIFE_NAME = "میری جان";
+
+    // Apply her name to the heading & Urdu secret note
+    const mainHeading = document.getElementById("mainHeading");
+    if (WIFE_NAME && WIFE_NAME.trim()) {
+      mainHeading.textContent = `Happy Birthday, ${WIFE_NAME.trim()} ❤️`;
+      document.getElementById("urduGreetingHeading").textContent = `سالگرہ مبارک ہو ${WIFE_NAME.trim()} 🎂🎈✨`;
+    }
+
     // 1. Typing animation for romantic subtitle
     const phrases = [
       "You are my favorite notification every single day 💕",
@@ -379,55 +437,91 @@
     }
     typeLoop();
 
-    // 2. Continuous floating hearts, flowers, butterflies & stickers
+    // 2. Floating balloons, party poppers, hearts, flowers & celebration stickers
     const floatLayer = document.getElementById("floatLayer");
-    const items = ["💖", "🌸", "🌹", "✨", "🦋", "🌷", "💕", "🎂", "💐", "🎀"];
+    const balloons = ["🎈", "🎈", "🎈"];
+    const celebrationItems = ["🎉", "🎊", "🥳", "🎁", "🎂", "💖", "🌸", "🌹", "✨", "🦋", "🌷", "💕", "💐", "🎀"];
 
     function spawnFloatingItem() {
       const el = document.createElement("div");
-      el.className = "floating-item";
-      el.textContent = items[Math.floor(Math.random() * items.length)];
-      const left = Math.random() * 100;
-      const size = 18 + Math.random() * 20;
-      const duration = 6 + Math.random() * 6;
-      const drift = (Math.random() - 0.5) * 140 + "px";
-      const spin = (Math.random() - 0.5) * 70 + "deg";
+      const isBalloon = Math.random() < 0.34; // ~34% floating balloons across the page
 
-      el.style.left = left + "%";
-      el.style.fontSize = size + "px";
-      el.style.setProperty("--drift", drift);
-      el.style.setProperty("--spin", spin);
-      el.style.animationDuration = duration + "s";
+      if (isBalloon) {
+        el.className = "floating-item balloon-item";
+        el.textContent = balloons[Math.floor(Math.random() * balloons.length)];
+        const bSize = 32 + Math.random() * 20;
+        const duration = 7 + Math.random() * 5;
+        const drift = (Math.random() - 0.5) * 150 + "px";
 
-      floatLayer.appendChild(el);
-      setTimeout(() => el.remove(), duration * 1000);
-    }
+        el.style.left = Math.random() * 94 + "%";
+        el.style.setProperty("--bsize", bSize + "px");
+        el.style.setProperty("--drift", drift);
+        el.style.animationDuration = duration + "s";
 
-    for (let i = 0; i < 10; i++) {
-      setTimeout(spawnFloatingItem, i * 250);
-    }
-    setInterval(spawnFloatingItem, 550);
+        floatLayer.appendChild(el);
+        setTimeout(() => el.remove(), duration * 1000);
+      } else {
+        el.className = "floating-item";
+        el.textContent = celebrationItems[Math.floor(Math.random() * celebrationItems.length)];
+        const left = Math.random() * 100;
+        const size = 18 + Math.random() * 20;
+        const duration = 6 + Math.random() * 6;
+        const drift = (Math.random() - 0.5) * 140 + "px";
+        const spin = (Math.random() - 0.5) * 80 + "deg";
 
-    // 3. Confetti burst + reveal secret note
-    const btn = document.getElementById("celebrateBtn");
-    const surpriseBox = document.getElementById("surpriseBox");
+        el.style.left = left + "%";
+        el.style.fontSize = size + "px";
+        el.style.setProperty("--drift", drift);
+        el.style.setProperty("--spin", spin);
+        el.style.animationDuration = duration + "s";
 
-    function fireConfetti() {
-      if (typeof confetti === "function") {
-        confetti({
-          particleCount: 110,
-          spread: 85,
-          origin: { y: 0.65 }
-        });
+        floatLayer.appendChild(el);
+        setTimeout(() => el.remove(), duration * 1000);
       }
     }
 
-    // Gentle welcome burst on load
-    setTimeout(fireConfetti, 600);
+    for (let i = 0; i < 14; i++) {
+      setTimeout(spawnFloatingItem, i * 200);
+    }
+    setInterval(spawnFloatingItem, 450);
+
+    // 3. Party popper / confetti burst + reveal Urdu secret note
+    const btn = document.getElementById("celebrateBtn");
+    const surpriseBox = document.getElementById("surpriseBox");
+
+    function firePartyPoppers() {
+      if (typeof confetti === "function") {
+        // Center burst
+        confetti({
+          particleCount: 120,
+          spread: 90,
+          origin: { y: 0.65 }
+        });
+
+        // Left & right celebration poppers
+        setTimeout(() => {
+          confetti({
+            particleCount: 65,
+            angle: 60,
+            spread: 65,
+            origin: { x: 0.05, y: 0.7 }
+          });
+          confetti({
+            particleCount: 65,
+            angle: 120,
+            spread: 65,
+            origin: { x: 0.95, y: 0.7 }
+          });
+        }, 180);
+      }
+    }
+
+    setTimeout(firePartyPoppers, 600);
 
     btn.addEventListener("click", () => {
       surpriseBox.style.display = "block";
-      fireConfetti();
+      firePartyPoppers();
+      surpriseBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   </script>
 </body>
